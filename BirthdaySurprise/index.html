@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise For You 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sparkles"></div>
+<!-- Background Birthday Music -->
+<audio id="birthdayMusic" loop>
+    <source src="audio/birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Pause / Resume Music Button -->
+<button id="musicButton" onclick="toggleMusic()">
+    ⏸ Pause Music
+</button>
+
+   
+<!-- UNLOCK PAGE WITH TEDDY BACKGROUND -->
+<section id="lockScreen" class="page active">
+
+    <div class="lock-card teddy-lock-card">
+
+        <div class="pin-display teddy-pin-display">
+            <span class="pin-box" id="pin1"></span>
+            <span class="pin-box" id="pin2"></span>
+            <span class="pin-box" id="pin3"></span>
+            <span class="pin-box" id="pin4"></span>
+        </div>
+
+        <p id="errorMessage" class="error teddy-error"></p>
+
+        <div class="keypad teddy-keypad">
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
+
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
+
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
+
+            <button onclick="clearPin()">C</button>
+            <button onclick="addNumber('0')">0</button>
+            <button onclick="deleteNumber()">⌫</button>
+        </div>
+
+        <button class="teddy-unlock-button"
+                onclick="checkPin()">
+            Unlock My Surprise
+        </button>
+
+    </div>
+
+</section>
+
+
+
+    <!-- SCREEN 2: GIFT -->
+    <section id="giftScreen" class="page hidden">
+        <div class="content-card">
+            <div class="decoration">✨ 🎀 ✨</div>
+            <h1>You Unlocked It!</h1>
+            <p>Something special is waiting just for you.</p>
+
+            <div id="gift" class="gift-emoji">🎁</div>
+
+            <button class="main-button" onclick="openGift()">
+                Open Your Gift 💗
+            </button>
+        </div>
+    </section>
+
+
+    <!-- NEW SCREEN: BIRTHDAY WISH -->
+    <section id="wishScreen" class="page hidden">
+        <div class="content-card wish-card">
+            <p class="eyebrow">A WISH JUST FOR YOU</p>
+            <div class="decoration">🎂 🎀 🎂</div>
+            <h1>Make a Birthday Wish!</h1>
+            <p class="intro">Close your eyes, make a beautiful wish and tap the cake to blow out the candles. I hope every good thing finds you. 💗</p>
+            <button id="birthdayCake" class="birthday-cake" onclick="blowCandles()" aria-label="Blow out birthday candles">🎂</button>
+            <p id="wishMessage" class="wish-message">Tap the cake when you're ready, birthday girl! 🕯️</p>
+            <button class="main-button" onclick="goToBirthdayPhotos()">Continue to Your Photos 💕</button>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: HER BIRTHDAY PHOTOS -->
+    <section id="birthdayScreen" class="page hidden">
+        <div class="content-card wide-card">
+
+            <p class="eyebrow">SURPRISE NUMBER ONE</p>
+            <div class="decoration">🌷 ✨ 🌷</div>
+
+            <h1>A Birthday Star Like You</h1>
+
+            <p class="intro">
+                Today is all about you! Your smile, your happiness,
+                and all the beautiful things that make you special.
+                I wish I could be there to celebrate with you.
+                Until we meet, here's a little birthday surprise
+                made with lots of love. 💗
+            </p>
+
+            <div class="birthday-gallery">
+
+                <article class="photo-card">
+                    <img src="images/birthday1.jpeg"
+                         alt="Birthday photo one">
+                    <h3>Beautiful You 🌷</h3>
+                    <p>
+                        Never forget how special, beautiful and
+                        wonderful you are. Keep smiling always!
+                    </p>
+                </article>
+
+                <article class="photo-card">
+                    <img src="images/birthday2.jpeg"
+                         alt="Birthday photo two">
+                    <h3>Your Happy Moments 💕</h3>
+                    <p>
+                        I hope your life is always filled with
+                        happiness, laughter and countless reasons
+                        to smile.
+                    </p>
+                </article>
+
+                <article class="photo-card">
+                    <img src="images/birthday3.jpeg"
+                         alt="Birthday photo three" class="adjust-photo">
+                    <h3>My Birthday Star ⭐</h3>
+                    <p>
+                        You deserve all the love, success and
+                        beautiful things this world has to offer.
+                        Happy Birthday!
+                    </p>
+                </article>
+
+            </div>
+
+            <p class="transition-text">
+                And now... let's remember our beautiful friendship. 🥹
+            </p>
+
+            <button class="main-button" onclick="showMemories()">
+                Open Your Next Surprise 💌
+            </button>
+        </div>
+    </section>
+
+
+    <!-- SCREEN 4: FRIENDSHIP MEMORIES -->
+    <section id="memoryScreen" class="page hidden">
+        <div class="content-card wide-card">
+
+            <p class="eyebrow">SURPRISE NUMBER TWO</p>
+            <div class="decoration">💕 🌸 💕</div>
+
+            <h1>Miles Apart, Forever Close</h1>
+
+            <p class="subtitle">
+                Different cities, one beautiful friendship.
+            </p>
+
+            <p class="intro">
+                We may live in different cities, but that has never
+                made our friendship any less special. Every
+                conversation, every laugh and every little moment
+                means so much to me. These pictures remind me that
+                distance cannot change a beautiful bond.
+            </p>
+
+            <div class="memory-gallery">
+
+                <article class="photo-card memory-card">
+                    <img src="images/memory1.jpeg"
+                         alt="Friendship memory one">
+                    <h3>Our Little Memories 💗</h3>
+                    <p>
+                        Some people enter our lives unexpectedly
+                        and slowly become a beautiful part of it.
+                        I'm so glad life gave me a friend like you.
+                    </p>
+                </article>
+
+                <article class="photo-card memory-card">
+                    <img src="images/memory2.jpeg"
+                         alt="Friendship memory two" class="memory-photo1">
+                    <h3>A Smile Worth Keeping 🫶</h3>
+                    <p>
+                        Even if we are miles away, your smile
+                        always makes my day better. I wish we
+                        could make a thousand more memories.
+                    </p>
+                </article>
+
+                <article class="photo-card memory-card">
+                    <img src="images/memory3.jpeg"
+                         alt="Friendship memory three" >
+                    <h3>Our Crazy Side 😂</h3>
+                    <p>
+                        Different cities, one same kind of
+                        craziness! Distance can't stop our
+                        friendship or our silly moments.
+                    </p>
+                </article>
+
+                <article class="photo-card memory-card">
+                    <img src="images/memory4.jpeg"
+                         alt="Friendship memory four" class="memory-photo1">
+                    <h3>Forever My Favourite Bond 💞</h3>
+                    <p>
+                        We may not always be beside each other,
+                        but you will always have a special place
+                        in my life. Our friendship is stronger
+                        than the distance between us.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="quote-card">
+                "Distance is just the space between two places,
+                never between two hearts." 💗
+            </div>
+
+            <button class="main-button" onclick="showChocolateBox()">
+                There's Something More For You 💌
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- NEW SCREEN: CHOCOLATE BOX -->
+    <section id="chocolateScreen" class="page hidden">
+        <div class="content-card wide-card">
+            <p class="eyebrow">A LITTLE BOX OF SWEETNESS</p>
+            <div class="decoration">🍫 🍬 🍫</div>
+            <h1>A Chocolate Box For You</h1>
+            <p class="intro">Tap each chocolate to unwrap a tiny message. I wish I could send you a real box today! 💗</p>
+            <div class="chocolate-grid">
+                <button class="chocolate" onclick="revealChocolate(this,0)"><span class="choco-cover">🍫</span><span class="choco-message">Tap to open</span></button>
+                <button class="chocolate" onclick="revealChocolate(this,1)"><span class="choco-cover">🍬</span><span class="choco-message">Tap to open</span></button>
+                <button class="chocolate" onclick="revealChocolate(this,2)"><span class="choco-cover">🍫</span><span class="choco-message">Tap to open</span></button>
+                <button class="chocolate" onclick="revealChocolate(this,3)"><span class="choco-cover">🍬</span><span class="choco-message">Tap to open</span></button>
+                <button class="chocolate" onclick="revealChocolate(this,4)"><span class="choco-cover">🍫</span><span class="choco-message">Tap to open</span></button>
+                <button class="chocolate" onclick="revealChocolate(this,5)"><span class="choco-cover">🍬</span><span class="choco-message">Tap to open</span></button>
+            </div>
+            <button class="main-button" onclick="showLetters()">Continue to Open-When Letters 💌</button>
+        </div>
+    </section>
+
+    <!-- SCREEN 5: OPEN WHEN LETTERS -->
+    <section id="lettersScreen" class="page hidden">
+        <div class="content-card letters-card">
+
+            <p class="eyebrow">SURPRISE NUMBER THREE</p>
+            <div class="decoration">💌 ✨ 💌</div>
+
+            <h1>Open When...</h1>
+
+            <p class="intro">
+                I can't always be beside you, but I hope these
+                little letters make you feel that I'm always
+                cheering for you. Choose one to open. 💗
+            </p>
+
+            <div class="letter-buttons">
+                <button onclick="openLetter('miss')">
+                    💗 Open when you miss me
+                </button>
+
+                <button onclick="openLetter('sad')">
+                    🌷 Open when you feel sad
+                </button>
+
+                <button onclick="openLetter('happy')">
+                    ✨ Open when you are happy
+                </button>
+
+                <button onclick="openLetter('doubt')">
+                    🧸 Open when you doubt yourself
+                </button>
+            </div>
+
+            <div id="letterContent" class="letter-content hidden">
+                <div class="letter-icon">💌</div>
+                <h2 id="letterTitle"></h2>
+                <p id="letterText"></p>
+                <button class="small-button" onclick="closeLetter()">
+                    Close Letter ♡
+                </button>
+            </div>
+
+            <button class="main-button next-button" onclick="showSecretEnvelope()">
+                Open Your Secret Envelope 💌 🎀
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- NEW SCREEN: SECRET ENVELOPE -->
+    <section id="envelopeScreen" class="page hidden">
+        <div class="content-card envelope-card">
+            <p class="eyebrow">A MESSAGE FROM MY HEART</p>
+            <div class="decoration">💌 🌷 💌</div>
+            <h1>A Secret Letter For You</h1>
+            <p class="intro">There is something I wanted to tell you. Tap the envelope to open it. 💗</p>
+            <button id="secretEnvelope" class="envelope-button" onclick="openEnvelope()" aria-label="Open secret envelope">💌<span>Tap to open</span></button>
+            <div id="secretLetter" class="secret-letter hidden">
+                <h2>To My Dearest Bestie 💗</h2>
+                <p>Some friendships are special in a way that words can never fully explain. I'm so glad that we got close in 2024. What started as a simple connection became one of the sweetest parts of my life.</p>
+                <p>Even though we live in different cities and cannot meet whenever we want, you are never far from my thoughts. I miss our talks, our silly jokes and the little moments that make me smile. I hope you know that distance will never make you less important to me.</p>
+                <p>On your birthday, I wish you endless happiness, good health, confidence and success. Whenever life feels difficult, remember that you have someone cheering for you from far away. I may not be beside you today, but my love and best wishes are always with you.</p>
+                <p>Thank you for being a beautiful part of my story. Let's make many more memories, laugh until our stomachs hurt and meet soon. Happy Birthday, my favourite human! 🧸💕</p>
+                <p class="signature">Forever your bestie,<br>With lots of love 💗</p>
+            </div>
+            <button class="main-button" onclick="showFinal()">One Last Surprise 🎆</button>
+        </div>
+    </section>
+
+    <!-- SCREEN 6: FINAL LETTER -->
+    <section id="finalScreen" class="page hidden">
+        <div class="content-card final-card">
+
+            <p class="eyebrow">ONE LAST THING</p>
+
+            <div class="decoration">💗 🧸 💗</div>
+
+            <h1>A Letter From My Heart</h1>
+
+            <div class="final-letter">
+
+                <p>Happy Birthday, my dear friend! 🥹</p>
+
+                <p>
+                    I wish I could be there with you to celebrate,
+                    surprise you and make this day even more beautiful.
+                    Even though I can't be beside you today, I hope
+                    this little website makes you feel how close you
+                    are to my heart.
+                </p>
+
+                <p>
+                    Thank you for being part of my life,
+                    and for making this long-distance friendship so
+                    beautiful. No matter how far apart we are, you'll
+                    always have me cheering for you.
+                </p>
+
+                <p>
+                    I hope this year brings you endless happiness,
+                    success, love and everything your heart wishes for.
+                    May all your dreams come true.
+                </p>
+
+                <p>
+                    One day, I hope we get to celebrate together,
+                    laugh endlessly and create so many more memories.
+                    Until then, remember that miles can separate
+                    places, but never true friendship.
+                </p>
+
+                <h2>Love you, bestie! 💕</h2>
+
+                <div class="final-hearts">♡ ✨ 💗 ✨ ♡</div>
+
+            </div>
+
+            <button class="main-button" onclick="celebrateAgain()">
+                One More Birthday Celebration 🎂
+            </button>
+
+            <p class="footer-text">
+                Made with love, just for you. 💗
+            </p>
+
+        </div>
+    </section>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
