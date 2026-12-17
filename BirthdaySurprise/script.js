@@ -39,10 +39,16 @@ function addNumber(number) {
 function deleteNumber() { enteredPin = enteredPin.slice(0, -1); updatePinDisplay(); buttonTreat(); }
 function clearPin() { enteredPin = ""; updatePinDisplay(); document.getElementById("errorMessage").textContent = ""; buttonTreat(); }
 function checkPin() {
-    if (enteredPin === correctPin) { showPage("giftScreen"); createSparkles(); }
+    if (enteredPin === correctPin) {
+        showPage("giftScreen");
+        createSparkles();
+        startBirthdayMusic();
+    }
     else {
         document.getElementById("errorMessage").textContent = "Oops! Wrong PIN. Try again, bestie! 💗";
-        enteredPin = ""; updatePinDisplay(); buttonTreat();
+        enteredPin = "";
+        updatePinDisplay();
+        buttonTreat();
     }
 }
 function buttonTreat() {
@@ -148,7 +154,6 @@ updatePinDisplay();
 const birthdayMusic = document.getElementById("birthdayMusic");
 const musicButton = document.getElementById("musicButton");
 
-// Start music automatically after the first surprise interaction
 function startBirthdayMusic() {
     birthdayMusic.volume = 0.6;
 
@@ -157,11 +162,11 @@ function startBirthdayMusic() {
             musicButton.textContent = "⏸ Pause Music";
         })
         .catch(error => {
-            console.log("Music could not start:", error);
+            console.log("Music playback blocked:", error);
+            musicButton.textContent = "▶ Play Music";
         });
 }
 
-// Pause and resume music
 function toggleMusic() {
     if (birthdayMusic.paused) {
         birthdayMusic.play()
